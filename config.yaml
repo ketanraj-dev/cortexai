@@ -1,0 +1,36 @@
+# config.yaml
+
+llm:
+  provider: "gemini"                    # openai | gemini | groq | ollama
+  model: "gemini-2.0-flash"
+  api_key_env: "GEMINI_API_KEY"         # environment variable name
+  # base_url: "http://localhost:11434"  # only for ollama
+  # embedding_provider: "ollama"        # override embedder provider
+  # embedding_model: "nomic-embed-text" # override embedding model
+
+knowledge_base:
+  watch_directory: "./knowledge"
+  supported_formats: [".pdf", ".md", ".docx", ".html", ".txt"]
+
+retrieval:
+  strategy: "hybrid_rerank"             # vector_only | hybrid | hybrid_rerank
+  vector_top_k: 20
+  bm25_top_k: 20
+  rerank_top_k: 5
+  rrf_k: 60
+
+agent:
+  max_planning_steps: 8
+  max_replans: 2
+  enable_self_correction: true
+
+proactive:
+  enabled: true
+  on_new_document: true
+  connection_discovery_interval: "daily"
+  briefing_time: "09:00"
+  contradiction_detection: true
+
+chunking:
+  max_chunk_tokens: 512
+  overlap_tokens: 50
